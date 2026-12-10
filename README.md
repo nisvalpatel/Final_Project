@@ -86,5 +86,3 @@ python3 start.py --test
 Dependency setup may need internet, but the tests use fake Gemini responses and
 make no API calls. They cover ZIP validation, Java parsing, cache reuse, quota
 recovery, matching/no-match behavior, and the upload/prepare/search interface.
-
-See [START_HERE.md](START_HERE.md) for the short grading walkthrough.

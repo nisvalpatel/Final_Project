@@ -1,0 +1,43 @@
+{
+  "contract_note": "Similarities hold under the documented non-null, non-empty array and min <= max contracts. Scores do not prove equivalence.",
+  "positive_pairs": [
+    {
+      "left": "src/main/java/demo/text/TextTools.java::demo.text.TextTools::collapseSpaces(String)",
+      "right": "src/main/java/demo/misc/FormatTools.java::demo.misc.FormatTools::normalizeSpaces(String)",
+      "note": "Both collapse repeated ASCII spaces while preserving a single boundary space and other characters."
+    },
+    {
+      "left": "src/main/java/demo/math/NumberTools.java::demo.math.NumberTools::clamp(int,int,int)",
+      "right": "src/main/java/demo/misc/FormatTools.java::demo.misc.FormatTools::bound(int,int,int)",
+      "note": "Both clamp an integer inclusively when min <= max."
+    },
+    {
+      "left": "src/main/java/demo/math/NumberTools.java::demo.math.NumberTools::largest(int[])",
+      "right": "src/main/java/demo/collections/ArrayTools.java::demo.collections.ArrayTools::maximum(int[])",
+      "note": "Both return the largest value for a non-null, non-empty integer array."
+    },
+    {
+      "left": "src/main/java/demo/math/NumberTools.java::demo.math.NumberTools::square(int)",
+      "right": "src/main/java/demo/misc/FormatTools.java::demo.misc.FormatTools::squared(int)",
+      "note": "Both multiply an integer by itself with the same Java overflow behavior."
+    }
+  ],
+  "different_pairs": [
+    {
+      "left": "src/main/java/demo/text/TextTools.java::demo.text.TextTools::reverse(String)",
+      "right": "src/main/java/demo/text/TextTools.java::demo.text.TextTools::isPalindrome(String)",
+      "note": "Reversal returns a string; palindrome checking returns a boolean."
+    },
+    {
+      "left": "src/main/java/demo/text/TextTools.java::demo.text.TextTools::countWords(String)",
+      "right": "src/main/java/demo/text/TextTools.java::demo.text.TextTools::countCharacters(String)",
+      "note": "Whitespace-delimited word counts differ from UTF-16 code-unit counts."
+    },
+    {
+      "left": "src/main/java/demo/math/NumberTools.java::demo.math.NumberTools::parseInteger(String)",
+      "right": "src/main/java/demo/misc/FormatTools.java::demo.misc.FormatTools::formatInteger(int)",
+      "note": "Parsing consumes text and can throw; formatting consumes an integer and produces text."
+    }
+  ]
+}
+

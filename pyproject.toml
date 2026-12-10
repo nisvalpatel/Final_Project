@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clonehunter"
+version = "0.3.0"
+description = "Upload Java source and search for related methods"
+requires-python = ">=3.11"
+dependencies = [
+  "google-genai>=3.9,<4",
+  "numpy>=1.26,<3",
+  "pydantic>=2.10,<3",
+  "python-dotenv>=1.0,<2",
+  "tree-sitter>=0.25,<0.28",
+  "tree-sitter-java>=0.23.5,<0.24",
+  "streamlit>=1.66,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src", "/tests", "/data/toy_java_repo", "/sample_codebase.zip",
+  "/README.md", "/START_HERE.md", "/start.py",
+  "/.env.example", "/.gitignore", "/pyproject.toml",
+]
+exclude = ["/data/benchmarks", "/data/downloads"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+
